@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>副業職涯模式與影響 — UX 研究報告 2025</title>
+<meta name="description" content="83 份深度訪談 × 三種分析視角：UX 手動分析、向量語意分析、易讀版報告">
+<meta property="og:title" content="副業職涯模式與影響 — UX 研究報告 2025">
+<meta property="og:description" content="83 份深度訪談，探索副業職涯模式與身分認同">
+<meta property="og:type" content="website">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ───────── 1. CSS Variables ───────── */
+:root {
+  --bg:          #0d1b2a;
+  --surface:     #162032;
+  --surface-2:   #1e2e42;
+  --border:      #2a3f58;
+  --accent:      #4a9eff;
+  --accent-lt:   #7ecbff;
+  --gold:        #f0b429;
+  --teal:        #2dd4bf;
+  --purple:      #a78bfa;
+  --coral:       #f87171;
+  --amber:       #fbbf24;
+  --text:        #e8f0fe;
+  --text-2:      #94a3b8;
+  --text-3:      #4a6080;
+  --font: "PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* ───────── 2. Reset ───────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.75;letter-spacing:.02em;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-lt)}
+blockquote{border-left:3px solid var(--accent);padding-left:1rem;color:var(--text-2);font-style:italic}
+h1,h2,h3,h4{line-height:1.3;font-weight:700}
+table{border-collapse:collapse;width:100%}
+button{cursor:pointer;font-family:var(--font)}
+img{max-width:100%}
+
+/* ───────── 3. Layout utilities ───────── */
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flex-row{display:flex;align-items:center;gap:12px}
+.section{padding:80px 0}
+.section-label{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.section-header{margin-bottom:40px}
+.section-header h2{font-size:1.875rem;margin-bottom:8px}
+.section-header p{color:var(--text-2);max-width:640px}
+
+/* ───────── 4. Navigation ───────── */
+#site-nav{position:sticky;top:0;z-index:100;height:64px;display:flex;align-items:center;background:rgba(13,27,42,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(8px);transition:height .25s}
+#site-nav.scrolled{height:52px}
+#site-nav .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-logo{font-weight:700;font-size:1rem;color:var(--text);white-space:nowrap}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:8px;list-style:none}
+.nav-links a{font-size:.875rem;color:var(--text-2);padding:6px 12px;border-radius:6px;transition:all .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-mobile-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:1rem}
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--border);padding:12px;gap:4px;z-index:99}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;text-align:center;padding:10px}
+  .nav-mobile-toggle{display:block}
+}
+
+/* ───────── 5. Hero ───────── */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 0 80px;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(74,158,255,.12) 0%, transparent 70%)}
+.hero-label{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);margin-bottom:16px}
+#hero h1{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:12px;line-height:1.2}
+#hero h1 em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:1.1rem;color:var(--text-2);margin-bottom:48px}
+.hero-stats{display:flex;justify-content:center;gap:48px;margin-bottom:48px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{display:block;font-size:3rem;font-weight:800;color:var(--gold);line-height:1}
+.stat-label{font-size:.8rem;color:var(--text-2);margin-top:4px}
+.cta-btn{display:inline-block;background:var(--accent);color:#0d1b2a;font-weight:700;padding:14px 36px;border-radius:100px;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.cta-btn:hover{color:#0d1b2a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(74,158,255,.35)}
+
+/* ───────── 6. Overview bar ───────── */
+#overview-bar{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 0}
+.overview-grid{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px}
+.overview-item{text-align:center}
+.overview-num{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.overview-label{font-size:.75rem;color:var(--text-2);margin-top:2px}
+
+/* ───────── 7. Report Tabs ───────── */
+#report-tabs{padding:64px 0}
+.tab-list{display:flex;border-bottom:1px solid var(--border);margin-bottom:32px;overflow-x:auto;gap:0}
+.tab-btn{flex-shrink:0;padding:12px 24px;background:none;border:none;color:var(--text-2);font-size:.9rem;font-weight:500;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-panel{display:none;animation:fadeIn .3s ease}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Tab 內容排版 */
+.report-section{margin-bottom:40px}
+.report-section h3{font-size:1.2rem;color:var(--accent-lt);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.report-section h4{font-size:1rem;color:var(--gold);margin:20px 0 8px}
+.report-section p,.report-section li{color:var(--text-2);margin-bottom:10px}
+.report-section ul{padding-left:1.2rem}
+.report-section li{margin-bottom:6px}
+.report-section blockquote{margin:16px 0;padding:12px 16px;background:var(--surface);border-radius:var(--radius-sm)}
+
+/* Coding table */
+.coding-table{width:100%;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:16px 0}
+.coding-table th{background:var(--surface-2);color:var(--text-2);font-size:.8rem;text-align:left;padding:10px 14px}
+.coding-table td{padding:10px 14px;border-top:1px solid var(--border);font-size:.875rem}
+.coding-table tr:nth-child(even) td{background:var(--surface)}
+
+/* Star rating */
+.star-table{width:100%;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:16px 0}
+.star-table th{background:var(--surface-2);color:var(--text-2);font-size:.8rem;padding:10px 14px;text-align:left}
+.star-table td{padding:10px 14px;border-top:1px solid var(--border);font-size:.875rem}
+.star-table tr:nth-child(even) td{background:var(--surface)}
+.stars{color:var(--gold);letter-spacing:2px}
+
+/* ───────── 8. Cluster Cards ───────── */
+#clusters{padding:80px 0}
+.clusters-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.cluster-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cluster-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:transform .2s,box-shadow .2s;border-top-width:3px}
+.cluster-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.cluster-card[data-c="A"]{border-top-color:var(--teal)}
+.cluster-card[data-c="B"]{border-top-color:var(--purple)}
+.cluster-card[data-c="C"]{border-top-color:var(--coral)}
+.cluster-card[data-c="D"]{border-top-color:var(--amber)}
+.cluster-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cluster-badge{font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:4px;color:#0d1b2a}
+.cluster-card[data-c="A"] .cluster-badge{background:var(--teal)}
+.cluster-card[data-c="B"] .cluster-badge{background:var(--purple)}
+.cluster-card[data-c="C"] .cluster-badge{background:var(--coral)}
+.cluster-card[data-c="D"] .cluster-badge{background:var(--amber)}
+.cluster-count{font-size:.75rem;color:var(--gold);font-weight:700}
+.cluster-card h3{font-size:.95rem;margin-bottom:8px;line-height:1.4}
+.cluster-desc{font-size:.825rem;color:var(--text-2);margin-bottom:12px;line-height:1.6}
+.cluster-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:.7rem;padding:3px 8px;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;color:var(--text-2)}
+.cluster-quote{font-size:.8rem;color:var(--text-2);font-style:italic;border-left:2px solid var(--accent);padding-left:8px;margin-top:8px}
+.donut-container{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.donut-container canvas{max-height:260px}
+
+/* ───────── 9. Values Groups ───────── */
+#values-groups{padding:80px 0;background:var(--surface)}
+.values-bar-wrap{background:var(--surface-2);border-radius:var(--radius);padding:20px;margin-bottom:32px}
+.values-bar-wrap canvas{height:56px!important}
+.values-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.values-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
+.values-pct{font-size:2rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:4px}
+.values-card[data-v="3"] .values-pct{color:var(--gold)}
+.values-type{font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:10px}
+.values-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.values-quote{font-size:.775rem;color:var(--text-2);font-style:italic;line-height:1.6;border-left:2px solid var(--border);padding-left:8px}
+.values-card[data-v="3"]::after{content:"最多";position:absolute;top:12px;right:12px;font-size:.65rem;font-weight:700;background:var(--gold);color:#0d1b2a;padding:2px 6px;border-radius:4px}
+
+/* ───────── 10. Five Layers ───────── */
+#five-layers{padding:80px 0}
+.layers-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+.layers-text h3{font-size:1.1rem;color:var(--accent-lt);margin-bottom:16px}
+.layer-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}
+.layer-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.layer-name{font-weight:700;font-size:.9rem;margin-bottom:4px}
+.layer-note{font-size:.8rem;color:var(--text-2);line-height:1.6}
+.chart-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.chart-box canvas{width:100%!important}
+
+/* ───────── 11. Dominant Theme Callout ───────── */
+#dominant-theme{padding:80px 0;background:var(--surface);text-align:center;position:relative;overflow:hidden}
+#dominant-theme::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(240,180,41,.12) 0%,transparent 70%);pointer-events:none}
+.dt-label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-bottom:16px}
+.dt-theme{font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:16px}
+.dt-num{font-size:5rem;font-weight:800;color:var(--gold);line-height:1;margin-bottom:8px}
+.dt-sub{font-size:1rem;color:var(--text-2);margin-bottom:24px}
+.dt-desc{max-width:600px;margin:0 auto;color:var(--text-2);font-size:.925rem;line-height:1.8}
+
+/* ───────── 12. Comparison Table ───────── */
+#comparison-table{padding:80px 0}
+.comparison-legend{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.legend-item{font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:6px}
+.legend-item.manual{background:var(--surface-2);color:var(--text-2)}
+.legend-item.ai{background:rgba(240,180,41,.15);color:var(--gold);border:1px solid var(--gold)}
+.legend-vs{color:var(--text-3);font-size:.875rem}
+.table-wrapper{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
+.comp-table{width:100%;min-width:640px}
+.comp-table th{background:var(--accent);color:#0d1b2a;font-size:.825rem;padding:12px 16px;text-align:left}
+.comp-table td{padding:12px 16px;border-top:1px solid var(--border);font-size:.875rem;vertical-align:top}
+.comp-table tr:nth-child(even) td{background:var(--surface)}
+.comp-table tr:nth-child(odd) td{background:var(--bg)}
+.comp-table .col-ai{border-left:2px solid var(--gold)}
+.comp-table .key-finding{background:rgba(240,180,41,.08)!important}
+.finding-badge{display:inline-block;background:var(--gold);color:#0d1b2a;font-size:.65rem;font-weight:700;padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.dim-label{font-weight:700;color:var(--text)}
+
+/* ───────── 13. Quote Cards ───────── */
+#quotes{padding:80px 0;background:var(--surface)}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filter-group{display:flex;flex-wrap:wrap;gap:6px;margin-right:8px}
+.filter-group-label{font-size:.75rem;color:var(--text-3);align-self:center;margin-right:4px}
+.filter-pill{background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);padding:5px 12px;border-radius:100px;font-size:.775rem;transition:all .2s}
+.filter-pill:hover,.filter-pill.active{background:var(--accent);color:#0d1b2a;border-color:var(--accent)}
+.quotes-count{font-size:.8rem;color:var(--text-3);margin-bottom:20px}
+.quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quote-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s}
+.quote-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.quote-header{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--surface-2)}
+.q-cluster{font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:4px;color:#0d1b2a}
+.q-layer{font-size:.7rem;color:var(--text-2);background:var(--surface);padding:2px 7px;border-radius:4px;border:1px solid var(--border)}
+.q-toggle{margin-left:auto;background:none;border:1px solid var(--border);color:var(--text-2);font-size:.7rem;padding:3px 8px;border-radius:4px;transition:all .2s;white-space:nowrap}
+.q-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.q-preview{padding:14px;font-size:.825rem;color:var(--text-2);line-height:1.6;border-bottom:1px solid var(--border)}
+.q-full{padding:14px;display:none}
+.q-full blockquote{font-size:.825rem;line-height:1.7;color:var(--text-2)}
+.q-full .q-note{margin-top:10px;font-size:.775rem;color:var(--text-3);font-style:normal}
+[data-c="A"] .q-cluster{background:var(--teal)}
+[data-c="B"] .q-cluster{background:var(--purple)}
+[data-c="C"] .q-cluster{background:var(--coral)}
+[data-c="D"] .q-cluster{background:var(--amber)}
+
+/* ───────── 14. Recommendations ───────── */
+#recommendations{padding:80px 0}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;border-top:3px solid var(--border)}
+.rec-card.layer-env{border-top-color:var(--text-3)}
+.rec-card.layer-beh{border-top-color:var(--purple)}
+.rec-card.layer-cap{border-top-color:var(--accent)}
+.rec-card.layer-val{border-top-color:var(--amber)}
+.rec-card.layer-id{border-top-color:var(--gold)}
+.rec-source{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
+.rec-num{font-size:.7rem;color:var(--text-3);margin-bottom:6px}
+.rec-card h4{font-size:.95rem;margin-bottom:8px;line-height:1.4}
+.rec-card p{font-size:.825rem;color:var(--text-2);line-height:1.6}
+.rec-layer-tag{display:inline-block;margin-top:12px;font-size:.7rem;padding:2px 8px;border-radius:4px;background:var(--surface-2);color:var(--text-2)}
+
+/* ───────── 15. Footer ───────── */
+#footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 0;text-align:center}
+#footer p{color:var(--text-2);font-size:.875rem;margin-bottom:8px}
+#footer a{color:var(--accent)}
+
+/* ───────── 16. Scroll animations ───────── */
+.anim{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.anim.in{opacity:1;transform:translateY(0)}
+
+/* ───────── 17. Media Queries ───────── */
+@media(max-width:1024px){
+  .clusters-layout{grid-template-columns:1fr}
+  .layers-layout{grid-template-columns:1fr}
+  .grid-4,.values-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .cluster-cards{grid-template-columns:1fr}
+  .quotes-grid{grid-template-columns:1fr}
+  .rec-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  .stat-num{font-size:2.2rem}
+  .dt-num{font-size:3.5rem}
+  /* comparison table mobile */
+  .comp-table thead{display:none}
+  .comp-table,.comp-table tbody,.comp-table tr,.comp-table td{display:block}
+  .comp-table tr{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:12px;padding:12px}
+  .comp-table td{border-top:none;padding:8px 0}
+  .comp-table td::before{content:attr(data-label);display:block;font-size:.7rem;color:var(--text-3);margin-bottom:3px}
+  .comp-table .col-ai{border-left:none;padding-top:12px;border-top:1px solid var(--gold)!important}
+  .values-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .values-cards{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:16px}
+  .section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="site-nav">
+  <div class="container">
+    <div class="nav-logo">副業研究 <span>2025</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#clusters">叢集分析</a></li>
+      <li><a href="#five-layers">五層次</a></li>
+      <li><a href="#dominant-theme">核心發現</a></li>
+      <li><a href="#comparison-table">比較表</a></li>
+      <li><a href="#quotes">訪談原話</a></li>
+      <li><a href="#recommendations">建議</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" id="navToggle" aria-expanded="false" aria-label="選單">☰</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-label">游擊訪談研究 · 2025年2月</p>
+    <h1>副業<em>職涯模式</em><br>與影響</h1>
+    <p class="hero-sub">83 份深度訪談 × 三種分析視角</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num" data-target="83">0</span><span class="stat-label">有效訪談</span></div>
+      <div class="stat-item"><span class="stat-num" data-target="4">0</span><span class="stat-label">語意叢集</span></div>
+      <div class="stat-item"><span class="stat-num" data-target="42" data-suffix="%">0%</span><span class="stat-label">最主要語意主題<br>身分認同職涯佈局</span></div>
+      <div class="stat-item"><span class="stat-num" data-target="5">0</span><span class="stat-label">分析層次</span></div>
+    </div>
+    <a href="#report-tabs" class="cta-btn">探索報告 ↓</a>
+  </div>
+</section>
+
+<!-- ═══ OVERVIEW BAR ═══ -->
+<div id="overview-bar">
+  <div class="container">
+    <div class="overview-grid">
+      <div class="overview-item"><div class="overview-num">83</div><div class="overview-label">訪談筆數</div></div>
+      <div class="overview-item"><div class="overview-num">25–44歲</div><div class="overview-label">主要受訪年齡</div></div>
+      <div class="overview-item"><div class="overview-num">4</div><div class="overview-label">語意叢集</div></div>
+      <div class="overview-item"><div class="overview-num">5</div><div class="overview-label">分析層次</div></div>
+      <div class="overview-item"><div class="overview-num">3</div><div class="overview-label">報告視角</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REPORT TABS ═══ -->
+<section id="report-tabs">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">三種分析視角</span>
+      <h2>選擇你想閱讀的報告</h2>
+      <p>同一份訪談資料，三種不同的解讀方式——從人工歸納到 AI 語意模型</p>
+    </div>
+    <div class="tab-list" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="1" aria-selected="true">報告一｜UX 手動分析</button>
+      <button class="tab-btn" role="tab" data-tab="2" aria-selected="false">報告二｜向量語意技術版</button>
+      <button class="tab-btn" role="tab" data-tab="3" aria-selected="false">報告三｜語意分析易讀版</button>
+    </div>
+
+    <!-- Tab 1: 手動 UX -->
+    <div id="tab-panel-1" class="tab-panel active" role="tabpanel">
+      <div class="report-section">
+        <h3>執行摘要</h3>
+        <p>本次研究共蒐集 83 份有副業經驗者的深度訪談，受訪者以 25–44 歲為主體，副業類型橫跨設計創作、教學輔導、電商零售、顧問諮詢、平台接案與寵物服務等多元領域。</p>
+        <h4>核心發現一：社交網絡是副業最主要的啟動機制</h4>
+        <p>超過六成（約 52 筆）的副業並非透過正式求職平台開始，而是透過朋友推薦、前同事邀請或現有客戶轉介觸發。副業不是被「找到」的，而是在社交關係中被「召喚」出來的。</p>
+        <h4>核心發現二：金錢只是入場券，非留任原因</h4>
+        <p>幾乎所有受訪者展現出金錢之外的強烈動機：成就感、學習成長、人脈累積、社會意義、自我認同。副業的真正黏著力來自「這份工作讓我成為我想成為的人」。</p>
+        <h4>核心發現三：副業是對「一份工作不夠」的主動回應</h4>
+        <p>無論是正職不滿足還是主動佈局多元職涯，副業已成為許多工作者用來對抗職涯風險、探索身分認同的策略性選擇。</p>
+      </div>
+
+      <div class="report-section">
+        <h3>行為編碼分析：副業啟動模式</h3>
+        <table class="coding-table">
+          <thead><tr><th>行為模式</th><th>出現次數</th><th>代表描述</th></tr></thead>
+          <tbody>
+            <tr><td>熟人介紹／被動邀請</td><td>約 52 筆（63%）</td><td>朋友找、前同事邀請、客戶轉介</td></tr>
+            <tr><td>興趣自發探索</td><td>約 25 筆（30%）</td><td>嗜好變現、機緣巧合、自己投履歷</td></tr>
+            <tr><td>純經濟壓力驅動</td><td>約 18 筆（22%）</td><td>戶頭見底、轉職空窗、補貼家用</td></tr>
+            <tr><td>本業外溢延伸</td><td>約 20 筆（24%）</td><td>本業技能被問到、合作單位提案</td></tr>
+            <tr><td>平台機會發現</td><td>約 8 筆（10%）</td><td>蝦皮、104、毛小愛 APP、小雞上工</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="report-section">
+        <h3>五層次分析：環境因素</h3>
+        <p>副業啟動高度依賴「弱連結」社交生態系。熟人網絡——前同事、家人、現有客戶——是絕大多數副業的起點。平台（蝦皮、104、毛小愛）主要用於「執行」而非「發現機會」。</p>
+        <blockquote>「幫朋友做，從熟悉的行銷領域開始，從介紹開始，不接陌生案子。」</blockquote>
+        <h4>商業建議</h4>
+        <p>副業服務平台不需要大力宣傳「我們幫你找工作」。更有效的定位是「讓你的專業被正確的人看見」，把平台定位為能力展示的基礎設施，而非仲介。</p>
+      </div>
+
+      <div class="report-section">
+        <h3>五層次分析：行為因素</h3>
+        <p>最顯著的互動模式是「被動接受邀請後主動執行」。接案前先評估業主是否好溝通、工作內容是否熟悉、時間是否可行。金錢往往是最後確認的條件，而非第一個考量。</p>
+        <blockquote>「副業工作的負擔會不會影響生活；費用跟經濟效益；偶爾接公益演講看邀約人面子。」</blockquote>
+        <h4>商業建議</h4>
+        <p>副業媒合工具應內建「評估助手」，幫助用戶快速評估一個副業機會的「心力 ÷ 回報比」，包含時間預估、溝通複雜度與技能契合度。</p>
+      </div>
+
+      <div class="report-section">
+        <h3>五層次分析：能力評估</h3>
+        <p>副業做得順的人同時具備三項能力：現成的專業技能、人際信任資本、自我管理能力。最普遍的能力缺口是「定價勇氣」與「客戶溝通」，而非技術本身。</p>
+        <blockquote>「在前輩鼓勵下決定用『收費』突破僵局，2023 年初開始第一場付費健檢。」</blockquote>
+      </div>
+
+      <div class="report-section">
+        <h3>五層次分析：信念價值觀</h3>
+        <p>受訪者重視的優先序：是否喜歡 → 是否有學習空間 → 是否能幫助他人 → 是否有積累性 → 金錢效益。金錢往往是最後的確認條件，而非核心動機。</p>
+        <blockquote>「學習、社會意義、關係、趣味——這四個越少，報價就越高。」</blockquote>
+      </div>
+
+      <div class="report-section">
+        <h3>五層次分析：身分認同</h3>
+        <p>副業提供了一種正職往往無法給予的「即時成就感回饋」。副業是現代工作者對「單一職業身分不夠」這個現實的主動宣告。</p>
+        <blockquote>「要做自己喜歡的事情，不想要當螺絲釘，希望因為自己改變世界一點什麼，而且要讓人家知道是自己做的。」</blockquote>
+      </div>
+    </div>
+
+    <!-- Tab 2: 技術版 -->
+    <div id="tab-panel-2" class="tab-panel" role="tabpanel">
+      <div class="report-section">
+        <h3>分析方法</h3>
+        <p>使用 <code>paraphrase-multilingual-MiniLM-L12-v2</code>（384 維語意向量）將每份訪談嵌入向量空間。三個欄位（副業內容、投入原因、重視項目）整合為單一語意文本進行嵌入，再透過 KMeans 聚類自動分群，以 UMAP 降維進行二維視覺化。</p>
+        <h4>最佳聚類數選擇（Silhouette Score）</h4>
+        <p>測試 K=3 至 9，K=4 得到最高輪廓係數。整體分數偏低（最高 0.061）本身是重要發現：副業工作者的語意空間呈連續分佈，強制分群會過度簡化其多樣性。</p>
+        <div class="chart-box" style="padding:20px;margin:16px 0"><canvas id="silhouetteChart" height="200"></canvas></div>
+      </div>
+
+      <div class="report-section">
+        <h3>五層次語意密度結果</h3>
+        <p>為每個分析層次設計代表性語意查詢，計算全體樣本的餘弦相似度（0 至 1）：</p>
+        <table class="coding-table">
+          <thead><tr><th>分析層次</th><th>平均語意相似度</th><th>排名</th><th>詮釋</th></tr></thead>
+          <tbody>
+            <tr><td>能力評估</td><td><strong>0.435</strong></td><td>1</td><td>受訪者最自然使用技能語言談副業</td></tr>
+            <tr><td>身分認同</td><td><strong>0.412</strong></td><td>2</td><td>職涯主體性是第二強的話語軸</td></tr>
+            <tr><td>信念價值觀</td><td>0.316</td><td>3</td><td>—</td></tr>
+            <tr><td>行為因素</td><td>0.267</td><td>4</td><td>—</td></tr>
+            <tr><td>環境因素</td><td>0.172</td><td>5</td><td>熟人介紹被當作背景，非主角</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="report-section">
+        <h3>主導語意主題分佈</h3>
+        <table class="coding-table">
+          <thead><tr><th>語意主題</th><th>筆數</th><th>佔比</th></tr></thead>
+          <tbody>
+            <tr><td><strong>身分認同＿職涯佈局</strong></td><td><strong>35</strong></td><td><strong>42%</strong></td></tr>
+            <tr><td>能力評估＿技能外溢</td><td>23</td><td>28%</td></tr>
+            <tr><td>信念價值觀＿金錢</td><td>7</td><td>8%</td></tr>
+            <tr><td>行為因素＿興趣轉化</td><td>6</td><td>7%</td></tr>
+            <tr><td>能力評估＿學習成長</td><td>3</td><td>4%</td></tr>
+            <tr><td>其他主題</td><td>9</td><td>11%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="report-section">
+        <h3>與手動分析的關鍵差異</h3>
+        <p>手動分析認為「熟人介紹（60%+）」是最主要驅動力，向量模型顯示：<strong>「身分認同＿職涯佈局」以 42% 的主導率是整份資料最強的單一語意訊號</strong>——社交關係是啟動的門，但人們走進那扇門，是因為裡面有他們想建構的職涯身分。</p>
+      </div>
+    </div>
+
+    <!-- Tab 3: 易讀版 -->
+    <div id="tab-panel-3" class="tab-panel" role="tabpanel">
+      <div class="report-section">
+        <h3>這次分析怎麼做的</h3>
+        <p>讓 AI 模型讀完所有 83 份訪談後，根據語言的相似程度自動分群，再用五層次框架來詮釋結果。和第一份報告相比，這份分析是「讓資料說話」——不是研究者先決定類別，而是讓語言本身告訴我們哪些人說的話最像。</p>
+        <h4>語言出現頻率（★ 越多代表受訪者越常用這類語言談副業）</h4>
+        <table class="star-table">
+          <thead><tr><th>分析層次</th><th>語言出現頻率</th><th>直白解讀</th></tr></thead>
+          <tbody>
+            <tr><td>能力評估</td><td><span class="stars">★★★★★</span></td><td>受訪者最常用技能與能力的語言談副業</td></tr>
+            <tr><td>身分認同</td><td><span class="stars">★★★★</span><span style="color:var(--text-3)">★</span></td><td>「我是誰、我想成為誰」是第二強的話語主軸</td></tr>
+            <tr><td>信念價值觀</td><td><span class="stars">★★★</span><span style="color:var(--text-3)">★★</span></td><td>「什麼重要、什麼值得」的語言居中</td></tr>
+            <tr><td>行為因素</td><td><span class="stars">★★</span><span style="color:var(--text-3)">★★★</span></td><td>描述具體行動與決策的語言偏少</td></tr>
+            <tr><td>環境因素</td><td><span class="stars">★</span><span style="color:var(--text-3)">★★★★</span></td><td>很少有人用平台、環境、介紹人當作話語主角</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="report-section">
+        <h3>三個核心洞察</h3>
+        <h4>洞察一：說的不是「怎麼找到副業」，而是「這份副業讓我變成誰」</h4>
+        <p>受訪者描述副業時，語言重心自然落在「我能做什麼、我想成為什麼」，而非描述外在環境或平台。熟人介紹確實是觸發器，但他們不用它來定義自己。</p>
+        <h4>洞察二：副業工作者很難被分成幾個「類型」</h4>
+        <p>AI 嘗試把 83 份訪談分成 3 到 9 組，每次得到的分組邊界都不夠清晰。這正是因為做副業的人本質上就是那些不想被歸類的人——要服務這群人，就不能用固定的類型框架套他們。</p>
+        <h4>洞察三：「我想在職涯上被如何定位」是整份資料中最強的主題</h4>
+        <p>35 人（42%）的語言重心落在職涯身分建構，超越其他所有主題。副業的核心動力不只是社交信任或興趣，而是更深層的身分焦慮與主動建構。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLUSTERS ═══ -->
+<section id="clusters">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="section-label">叢集分析</span>
+      <h2>AI 自動分群的四個語意群體</h2>
+      <p>向量模型將 83 份訪談分為四個語意叢集。這四個群體不是固定的「類型」，而是語言傾向上的重心——一個人可能同時帶有多個群體的特質。</p>
+    </div>
+    <div class="clusters-layout">
+      <div class="cluster-cards">
+        <div class="cluster-card anim" data-c="A">
+          <div class="cluster-header">
+            <span class="cluster-badge">叢集 A</span>
+            <span class="cluster-count">28 人 · 34%</span>
+          </div>
+          <h3>技能外溢 × 職涯主動佈局型</h3>
+          <p class="cluster-desc">最清楚「自己在做什麼、為什麼做」的群體。用職涯策略語言描述副業，知道副業的市場定位，有意識地建構職涯敘事。</p>
+          <div class="cluster-tags">
+            <span class="tag">命理教學</span><span class="tag">設計顧問</span><span class="tag">UIUX 接案</span><span class="tag">演講</span><span class="tag">商業諮詢</span>
+          </div>
+          <p class="cluster-quote">「學習、社會意義、關係、趣味——這四個越少，報價就越高。」</p>
+        </div>
+        <div class="cluster-card anim" data-c="B" style="transition-delay:.1s">
+          <div class="cluster-header">
+            <span class="cluster-badge">叢集 B</span>
+            <span class="cluster-count">33 人 · 40%</span>
+          </div>
+          <h3>職涯安全網 × 多重身分建構型</h3>
+          <p class="cluster-desc">人數最多的群體。副業對他們更像「保險」——對抗職涯風險、維持多元身分、在必要時可以切換。語言中常見「彈性」與「備案」。</p>
+          <div class="cluster-tags">
+            <span class="tag">接案工程師</span><span class="tag">外送</span><span class="tag">大學講師</span><span class="tag">翻譯</span><span class="tag">電商</span>
+          </div>
+          <p class="cluster-quote">「想分散收入來源；有潛在海外工作機會；長時間放假維持基本收入的備案。」</p>
+        </div>
+        <div class="cluster-card anim" data-c="C" style="transition-delay:.2s">
+          <div class="cluster-header">
+            <span class="cluster-badge">叢集 C</span>
+            <span class="cluster-count">14 人 · 17%</span>
+          </div>
+          <h3>市場實驗 × 商業模式探索型</h3>
+          <p class="cluster-desc">在副業中進行「市場假設驗證」的群體。他們邊做邊調整商業模式，對副業的商業邏輯有最清晰的自覺，不怕調整方向。</p>
+          <div class="cluster-tags">
+            <span class="tag">二手買賣</span><span class="tag">擺攤</span><span class="tag">蝦皮電商</span><span class="tag">房東投資</span><span class="tag">策略交易</span>
+          </div>
+          <p class="cluster-quote">「商業模式不是一開始就完美的，而是要在做的過程中，結合自己的專業知識去慢慢修正出來的。」</p>
+        </div>
+        <div class="cluster-card anim" data-c="D" style="transition-delay:.3s">
+          <div class="cluster-header">
+            <span class="cluster-badge">叢集 D</span>
+            <span class="cluster-count">8 人 · 10%</span>
+          </div>
+          <h3>興趣延伸 × 情感驅動型</h3>
+          <p class="cluster-desc">人數最少但故事最豐富的群體。圍繞「喜歡」展開副業，對副業的理解是「體驗本身就是報酬」，金錢是附加的而非核心。</p>
+          <div class="cluster-tags">
+            <span class="tag">寵物保母</span><span class="tag">寵物食品</span><span class="tag">誘捕流浪貓</span><span class="tag">影片剪輯</span>
+          </div>
+          <p class="cluster-quote">「我可以『免費』甚至『獲利』地去體驗這些高單價設備——讓我的工作不只是為了賺錢，更是在滿足我的熱情。」</p>
+        </div>
+      </div>
+      <div class="donut-container anim" style="transition-delay:.15s">
+        <canvas id="clusterDonut"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VALUES GROUPS ═══ -->
+<section id="values-groups">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="section-label">重視項目分析</span>
+      <h2>除了錢，你最重視什麼？</h2>
+      <p>對「重視項目」的回答進行獨立向量聚類，揭示四種不同的非金錢價值傾向</p>
+    </div>
+    <div class="values-bar-wrap anim">
+      <canvas id="valuesBar"></canvas>
+    </div>
+    <div class="values-cards">
+      <div class="values-card anim" data-v="0">
+        <div class="values-pct">12%</div>
+        <div class="values-type">V0 低阻力追求型</div>
+        <div class="values-keywords">
+          <span class="tag">不榨乾體力</span><span class="tag">時間效益</span><span class="tag">少修改</span>
+        </div>
+        <p class="values-quote">「這個工作內容會不會讓我需要額外花太多時間跟體力。」</p>
+      </div>
+      <div class="values-card anim" data-v="1" style="transition-delay:.1s">
+        <div class="values-pct">18%</div>
+        <div class="values-type">V1 自我表達追求型</div>
+        <div class="values-keywords">
+          <span class="tag">作品集</span><span class="tag">知名度</span><span class="tag">不當螺絲釘</span>
+        </div>
+        <p class="values-quote">「要做自己喜歡的事情，不想要當螺絲釘，希望因為自己改變世界一點什麼。」</p>
+      </div>
+      <div class="values-card anim" data-v="2" style="transition-delay:.2s">
+        <div class="values-pct">31%</div>
+        <div class="values-type">V2 職涯網絡追求型</div>
+        <div class="values-keywords">
+          <span class="tag">人脈</span><span class="tag">業界資訊</span><span class="tag">履歷佈局</span>
+        </div>
+        <p class="values-quote">「透過參與副業工作，可以保持和利害關係人的聯絡機會，以及多接觸業界的新資訊。」</p>
+      </div>
+      <div class="values-card anim" data-v="3" style="transition-delay:.3s">
+        <div class="values-pct">39%</div>
+        <div class="values-type">V3 意義情感追求型</div>
+        <div class="values-keywords">
+          <span class="tag">有意義</span><span class="tag">幫助別人</span><span class="tag">成就感</span>
+        </div>
+        <p class="values-quote">「想要做有意義的事情，而且因為受過別人幫助，就想要把這個感覺傳下去。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FIVE LAYERS ═══ -->
+<section id="five-layers">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="section-label">五層次語意密度</span>
+      <h2>受訪者最常用哪種語言談副業？</h2>
+      <p>AI 計算每份訪談在五個分析層次上的語意親近程度，數值越高代表這類語言在描述中越自然、越豐富</p>
+    </div>
+    <div class="layers-layout">
+      <div class="layers-text">
+        <div class="layer-item anim">
+          <div class="layer-dot" style="background:var(--accent)"></div>
+          <div>
+            <div class="layer-name">能力評估（0.435）</div>
+            <p class="layer-note">最高。「我能做什麼、我有什麼技能」是受訪者談副業最自然的語言框架。技能自覺非常高，不只知道能做，還清楚每個技能的市場價值。</p>
+          </div>
+        </div>
+        <div class="layer-item anim" style="transition-delay:.1s">
+          <div class="layer-dot" style="background:var(--accent-lt)"></div>
+          <div>
+            <div class="layer-name">身分認同（0.412）</div>
+            <p class="layer-note">第二高。「我是誰、我想在職涯上被如何定位」是受訪者副業話語的另一個主軸，且是整份研究最強的單一語意主題（42%）。</p>
+          </div>
+        </div>
+        <div class="layer-item anim" style="transition-delay:.2s">
+          <div class="layer-dot" style="background:var(--teal)"></div>
+          <div>
+            <div class="layer-name">信念價值觀（0.316）</div>
+            <p class="layer-note">居中。「意義」是終點語言而非起點——在談「為什麼做」時較少出現，在談「重視什麼」時大量出現。</p>
+          </div>
+        </div>
+        <div class="layer-item anim" style="transition-delay:.3s">
+          <div class="layer-dot" style="background:var(--purple)"></div>
+          <div>
+            <div class="layer-name">行為因素（0.267）</div>
+            <p class="layer-note">偏低。描述具體決策行為的語言不多，受訪者傾向於說「結果」而非「過程」。</p>
+          </div>
+        </div>
+        <div class="layer-item anim" style="transition-delay:.4s">
+          <div class="layer-dot" style="background:var(--text-3)"></div>
+          <div>
+            <div class="layer-name">環境因素（0.172）</div>
+            <p class="layer-note">最低——但這本身是重要發現。熟人介紹雖是最主要的啟動機制，但受訪者把它當作「背景」而非「主角」，更傾向把成功歸因於自身能力。</p>
+          </div>
+        </div>
+      </div>
+      <div class="chart-box anim" style="transition-delay:.2s">
+        <canvas id="layersChart" height="280"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DOMINANT THEME ═══ -->
+<section id="dominant-theme">
+  <div class="container">
+    <p class="dt-label">整份研究最強信號</p>
+    <p class="dt-theme">身分認同＿職涯佈局</p>
+    <div class="dt-num" id="dtNum">0%</div>
+    <p class="dt-sub">35 份訪談（共 83 份）的語言重心落於此主題</p>
+    <p class="dt-desc">受訪者做副業，最根本的問題不是「在哪裡找工作」，而是「我想在職涯上被如何定位、我想成為誰」。社交關係是啟動的門，但人們走進那扇門，是因為裡面有他們想建構的職涯身分。</p>
+  </div>
+</section>
+
+<!-- ═══ COMPARISON TABLE ═══ -->
+<section id="comparison-table">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="section-label">方法論比較</span>
+      <h2>手動分析 vs. AI 語意分析</h2>
+      <p>同樣的 83 份訪談，兩種分析方式揭示了哪些相同與不同的側面</p>
+    </div>
+    <div class="comparison-legend flex-row anim">
+      <span class="legend-item manual">手動分析</span>
+      <span class="legend-vs">vs</span>
+      <span class="legend-item ai">AI 語意分析</span>
+    </div>
+    <div class="table-wrapper anim" style="transition-delay:.1s">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:18%">面向</th>
+            <th style="width:40%">手動分析結論</th>
+            <th class="col-ai" style="width:42%">向量分析修正</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim-label" data-label="面向">最主要驅動力</td>
+            <td data-label="手動分析">熟人社交信任（60%+）</td>
+            <td class="col-ai key-finding" data-label="AI 語意分析"><span class="finding-badge">核心發現</span>身分認同職涯佈局（42%，最強單一語意）</td>
+          </tr>
+          <tr>
+            <td class="dim-label" data-label="面向">受訪者分群</td>
+            <td data-label="手動分析">6 大副業類型</td>
+            <td class="col-ai" data-label="AI 語意分析">4 語意叢集，邊界不清晰——這群人本來就不喜歡被歸類</td>
+          </tr>
+          <tr>
+            <td class="dim-label" data-label="面向">環境因素角色</td>
+            <td data-label="手動分析">最關鍵的啟動機制</td>
+            <td class="col-ai" data-label="AI 語意分析">語意密度最低（0.172），被受訪者當作背景，不是主角</td>
+          </tr>
+          <tr>
+            <td class="dim-label" data-label="面向">能力評估</td>
+            <td data-label="手動分析">技能缺口是最大障礙</td>
+            <td class="col-ai" data-label="AI 語意分析">技能語言是最豐富的語言層（0.435），受訪者對技能有高度自覺</td>
+          </tr>
+          <tr>
+            <td class="dim-label" data-label="面向">金錢動機</td>
+            <td data-label="手動分析">約 22% 純經濟驅動</td>
+            <td class="col-ai" data-label="AI 語意分析">直接談「賺錢」的語言只佔 8%，多數人把錢嵌入更大的職涯框架中談</td>
+          </tr>
+          <tr>
+            <td class="dim-label" data-label="面向">意義感</td>
+            <td data-label="手動分析">V3 意義情感型是最大價值觀群</td>
+            <td class="col-ai" data-label="AI 語意分析">在「為什麼做」中很少出現，在「重視什麼」中大量出現——是感受到的終點，不是說出口的起點</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTES ═══ -->
+<section id="quotes">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="section-label">訪談原話</span>
+      <h2>讓受訪者說話</h2>
+      <p>從 83 份訪談中精選的代表性語句，依叢集與分析層次分類</p>
+    </div>
+    <div class="filter-row anim">
+      <span class="filter-group-label">叢集：</span>
+      <div class="filter-group" id="clusterFilters">
+        <button class="filter-pill active" data-filter-cluster="all">全部</button>
+        <button class="filter-pill" data-filter-cluster="A">叢集 A</button>
+        <button class="filter-pill" data-filter-cluster="B">叢集 B</button>
+        <button class="filter-pill" data-filter-cluster="C">叢集 C</button>
+        <button class="filter-pill" data-filter-cluster="D">叢集 D</button>
+      </div>
+      <span class="filter-group-label" style="margin-left:16px">層次：</span>
+      <div class="filter-group" id="layerFilters">
+        <button class="filter-pill active" data-filter-layer="all">全部</button>
+        <button class="filter-pill" data-filter-layer="env">環境</button>
+        <button class="filter-pill" data-filter-layer="beh">行為</button>
+        <button class="filter-pill" data-filter-layer="cap">能力</button>
+        <button class="filter-pill" data-filter-layer="val">價值觀</button>
+        <button class="filter-pill" data-filter-layer="id">身分</button>
+      </div>
+    </div>
+    <p class="quotes-count" id="quotesCount">顯示 14 / 14 則訪談摘錄</p>
+    <div class="quotes-grid" id="quotesGrid">
+
+      <div class="quote-card" data-c="A" data-layer="id">
+        <div class="quote-header"><span class="q-cluster">叢集 A</span><span class="q-layer">身分認同</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">學習、社會意義、關係、趣味——這四個越少，報價就越高…</div>
+        <div class="q-full"><blockquote>「學習、社會意義、關係、趣味——這四個越少，報價就越高。」</blockquote><p class="q-note">這位受訪者建立了一套清晰的「非金錢價值可折抵金錢報酬」的隱性定價邏輯，是樣本中最精準的總結。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="A" data-layer="id">
+        <div class="quote-header"><span class="q-cluster">叢集 A</span><span class="q-layer">身分認同</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">能見度，例如服務的單位是什麼、市場規模，有在思考把履歷朝顧問調整…</div>
+        <div class="q-full"><blockquote>「能見度，例如服務的單位是什麼、市場規模，同一個主題，對金管會的全銀行同業總會演講跟對某個縣市產業公會服務，未來比較好放在履歷上，就有在思考把履歷朝顧問調整。」</blockquote><p class="q-note">清楚展現副業作為職涯資本累積的策略性思維。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="A" data-layer="val">
+        <div class="quote-header"><span class="q-cluster">叢集 A</span><span class="q-layer">價值觀</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">要做自己喜歡的事情，不想要當螺絲釘，希望因為自己改變世界…</div>
+        <div class="q-full"><blockquote>「要做自己喜歡的事情，不想要當螺絲釘，希望因為自己改變世界一點什麼，而且要讓人家知道是自己做的。」</blockquote><p class="q-note">副業不只是工作，而是一種身分宣告。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="B" data-layer="id">
+        <div class="quote-header"><span class="q-cluster">叢集 B</span><span class="q-layer">身分認同</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">想分散收入來源；有潛在海外工作機會；長時間放假維持基本收入的備案…</div>
+        <div class="q-full"><blockquote>「想分散收入來源；有潛在海外工作機會；長時間放假維持基本收入的備案。」</blockquote><p class="q-note">職涯安全網思維的典型表述——副業是備案，不是主線。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="B" data-layer="val">
+        <div class="quote-header"><span class="q-cluster">叢集 B</span><span class="q-layer">價值觀</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">不希望生活被無意義的科技網路佔據，想透過工作學習充實…</div>
+        <div class="q-full"><blockquote>「不希望生活被無意義的科技網路佔據，想透過工作學習充實；剛好轉職後收到面試通知，天時地利人和。」</blockquote><p class="q-note">機緣巧合+主動選擇的混合型動機。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="B" data-layer="cap">
+        <div class="quote-header"><span class="q-cluster">叢集 B</span><span class="q-layer">能力評估</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">安全感都主要來自金錢，正職多糟糕都還有直接離職並有錢養活自己的底氣…</div>
+        <div class="q-full"><blockquote>「安全感都主要來自金錢，正職多糟糕都還有直接離職並有錢養活自己的底氣。」</blockquote><p class="q-note">副業作為「不被正職捆綁」的自主感來源。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="C" data-layer="beh">
+        <div class="quote-header"><span class="q-cluster">叢集 C</span><span class="q-layer">行為</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">商業模式不是一開始就完美的，而是要在做的過程中，結合自己的專業知識去慢慢修正出來的…</div>
+        <div class="q-full"><blockquote>「商業模式不是一開始就完美的，而是要在做的過程中，結合自己的專業知識去慢慢修正出來的。」</blockquote><p class="q-note">市場實驗型的核心精神——邊做邊學，不怕調整。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="C" data-layer="cap">
+        <div class="quote-header"><span class="q-cluster">叢集 C</span><span class="q-layer">能力評估</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">看到別人在賣就自己做給親戚的狗吃吃看，那隻狗反應不錯就開始賣了…</div>
+        <div class="q-full"><blockquote>「看到別人在賣就自己做給親戚的狗吃吃看，那隻狗反應不錯就開始賣了……做吃的要有良心。」</blockquote><p class="q-note">從個人驗證到市場化的典型路徑，且有強烈的價值底線（食品安全）。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="C" data-layer="val">
+        <div class="quote-header"><span class="q-cluster">叢集 C</span><span class="q-layer">價值觀</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">都是為了賺大健康相關產業財富，有目標的執行…</div>
+        <div class="q-full"><blockquote>「都是為了賺大健康相關產業財富，有目標的執行——對我的本業有加分、甚至對轉化與留存客源有幫助。」</blockquote><p class="q-note">「財富」是語言關鍵詞，但放回脈絡，這是一個系統性職涯轉型策略。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="D" data-layer="val">
+        <div class="quote-header"><span class="q-cluster">叢集 D</span><span class="q-layer">價值觀</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">我可以「免費」甚至「獲利」地去體驗這些高單價設備…</div>
+        <div class="q-full"><blockquote>「我可以『免費』甚至『獲利』地去體驗這些高單價設備。這對我來說是一種隱形的附加價值——我先享受了飛行的樂趣，確認沒問題後，再拆解賣給需要的人。這讓我的工作不只是為了賺錢，更是在滿足我的熱情。」</blockquote><p class="q-note">體驗即報酬——對這個叢集而言，副業是生活方式的延伸。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="D" data-layer="id">
+        <div class="quote-header"><span class="q-cluster">叢集 D</span><span class="q-layer">身分認同</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">貓咪從第一次到府到變成老客戶慢慢信任接納我…</div>
+        <div class="q-full"><blockquote>「貓咪從第一次到府到變成老客戶慢慢信任接納我。」</blockquote><p class="q-note">情感驅動型受訪者用最具體的感性細節描述副業的價值——這種表達方式是其他叢集少見的。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="A" data-layer="env">
+        <div class="quote-header"><span class="q-cluster">叢集 A</span><span class="q-layer">環境</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">演講跟輔導顧問都是本業的延伸，合作單位對方窗口要辦新案子就來問有沒有意願…</div>
+        <div class="q-full"><blockquote>「演講跟輔導顧問都是本業的延伸，就我們合作單位——例如資策會、中小企總——有合作過，對方窗口要辦新案子，跟我們原本合作的主題無關也無妨，就來問有沒有意願。算是某種雙贏的客戶關係經營。」</blockquote><p class="q-note">熟人介紹作為觸發器，但受訪者立刻轉入「雙贏客戶關係」的能力語言框架。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="B" data-layer="env">
+        <div class="quote-header"><span class="q-cluster">叢集 B</span><span class="q-layer">環境</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">認養人要出差提議到他家照顧並支付酬金；後來毛小愛 APP 出來直接登記…</div>
+        <div class="q-full"><blockquote>「救助浪浪醫療基金補充；認養人要出差提議到他家照顧並支付酬金；後來毛小愛 APP 出來直接登記。」</blockquote><p class="q-note">有機長出來型副業的典範——沒有明確決定的一刻，副業是生活自然延伸的結果。</p></div>
+      </div>
+
+      <div class="quote-card" data-c="A" data-layer="cap">
+        <div class="quote-header"><span class="q-cluster">叢集 A</span><span class="q-layer">能力評估</span><button class="q-toggle">展開 ↓</button></div>
+        <div class="q-preview">貼圖插畫比較像短期效益沒有特別高，論時間換金錢，接案更划算…</div>
+        <div class="q-full"><blockquote>「貼圖插畫比較像短期效益（純看收入）沒有特別高。論時間換金錢，接案更划算。但是畫貼圖可以提高知名度、累積粉絲、拓展實體商品、接商案。」</blockquote><p class="q-note">這不是在說「我喜歡設計」，而是在做一個清醒的技能資產配置分析——代表能力評估語意密度最高的原因。</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RECOMMENDATIONS ═══ -->
+<section id="recommendations">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="section-label">商業建議</span>
+      <h2>可立即執行的服務設計建議</h2>
+      <p>綜合三份報告的洞察，提供具體可執行的產品與服務策略方向</p>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-card layer-env anim">
+        <div class="rec-source">報告一 · 環境因素層</div>
+        <h4>信任優先的副業媒合機制</h4>
+        <p>不從工作需求配對出發，而從社群關係出發。讓「我認識的人也認識他」的脈絡可見，將熟人推薦機制系統化。</p>
+        <span class="rec-layer-tag">環境因素</span>
+      </div>
+      <div class="rec-card layer-cap anim" style="transition-delay:.1s">
+        <div class="rec-source">報告一 · 能力評估層</div>
+        <h4>副業定價支援系統</h4>
+        <p>設計透明的同業定價參考系統，輔以提案模板與溝通腳本，直接解決最常見的「定價勇氣」缺口。</p>
+        <span class="rec-layer-tag">能力評估</span>
+      </div>
+      <div class="rec-card layer-beh anim" style="transition-delay:.2s">
+        <div class="rec-source">報告一 · 行為因素層</div>
+        <h4>副業健康評估工具</h4>
+        <p>幫助副業工作者在接案前快速評估「心力 ÷ 回報比」，包含時間成本、心力成本、金錢回報與非金錢價值。</p>
+        <span class="rec-layer-tag">行為因素</span>
+      </div>
+      <div class="rec-card layer-id anim" style="transition-delay:.1s">
+        <div class="rec-source">報告二/三 · 身分認同層</div>
+        <h4>「故事優先」的個人頁面</h4>
+        <p>以「你的副業故事是什麼」為核心設計個人頁面，而非技能清單。讓用戶選擇自己想強調的職涯關鍵詞，系統依此推薦機會。</p>
+        <span class="rec-layer-tag">身分認同</span>
+      </div>
+      <div class="rec-card layer-val anim" style="transition-delay:.2s">
+        <div class="rec-source">報告二/三 · 信念價值觀層</div>
+        <h4>影響力追蹤功能</h4>
+        <p>為 V3 意義情感型（39%）設計副業後的成就回顧功能，讓無法用金錢衡量的價值可以被記錄、展示、分享。</p>
+        <span class="rec-layer-tag">信念價值觀</span>
+      </div>
+      <div class="rec-card layer-cap anim" style="transition-delay:.3s">
+        <div class="rec-source">報告二/三 · 能力評估層</div>
+        <h4>副業動力圖譜工具</h4>
+        <p>讓用戶用自己的話描述副業興趣，AI 分析後呈現在五個層次的強弱分佈，幫助用戶更清楚認識自己的副業動力。</p>
+        <span class="rec-layer-tag">能力評估</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="footer">
+  <div class="container">
+    <p>副業職涯模式與影響 — UX 研究報告</p>
+    <p>游擊訪談 83 份 · 2025 年 2 月</p>
+    <p>手動 UX 分析 + 向量語意分析（paraphrase-multilingual-MiniLM-L12-v2）</p>
+    <p style="margin-top:16px"><a href="https://github.com/Legendream/moonlighting-research" target="_blank">GitHub Repository ↗</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+// ───────── Nav ─────────
+const nav = document.getElementById('site-nav');
+const toggle = document.getElementById('navToggle');
+const links = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.textContent = open ? '✕' : '☰';
+  toggle.setAttribute('aria-expanded', open);
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open');
+  toggle.textContent = '☰';
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+
+// ───────── Smooth Scroll ─────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 68;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+
+// ───────── Tabs ─────────
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+let silhouetteInited = false;
+
+function activateTab(n) {
+  tabBtns.forEach(b => { b.classList.toggle('active', b.dataset.tab === n); b.setAttribute('aria-selected', b.dataset.tab === n); });
+  tabPanels.forEach(p => { p.classList.toggle('active', p.id === 'tab-panel-' + n); });
+  history.replaceState(null, '', '#report-' + n);
+  if (n === '2' && !silhouetteInited) { initSilhouette(); silhouetteInited = true; }
+}
+tabBtns.forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+const hash = location.hash;
+if (hash === '#report-2') activateTab('2');
+else if (hash === '#report-3') activateTab('3');
+
+// ───────── Count-Up ─────────
+function countUp(el, target, suffix, duration) {
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.round(eased * target) + (suffix || '');
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ───────── Scroll Animations ─────────
+const animEls = document.querySelectorAll('.anim');
+const statEls = document.querySelectorAll('.stat-num[data-target]');
+const dtNum = document.getElementById('dtNum');
+let statsTriggered = false, dtTriggered = false;
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+animEls.forEach(el => observer.observe(el));
+
+const statsObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !statsTriggered) {
+    statsTriggered = true;
+    statEls.forEach(el => countUp(el, +el.dataset.target, el.dataset.suffix || '', 1600));
+  }
+}, { threshold: 0.5 });
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) statsObserver.observe(heroStats);
+
+const dtObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !dtTriggered) {
+    dtTriggered = true;
+    countUp(dtNum, 42, '%', 1400);
+  }
+}, { threshold: 0.5 });
+dtObserver.observe(document.getElementById('dominant-theme'));
+
+// ───────── Charts ─────────
+const chartsInited = new Set();
+
+function initChart(id) {
+  if (id === 'clusterDonut') initClusterDonut();
+  else if (id === 'layersChart') initLayersChart();
+  else if (id === 'valuesBar') initValuesBar();
+}
+
+const chartObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      if (!chartsInited.has(id)) { chartsInited.add(id); initChart(id); }
+      chartObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+['clusterDonut','layersChart','valuesBar'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) chartObserver.observe(el);
+});
+
+function initClusterDonut() {
+  const ctx = document.getElementById('clusterDonut');
+  if (!ctx) return;
+  // Custom center text plugin
+  const centerPlugin = {
+    id: 'centerText',
+    afterDraw(chart) {
+      const { ctx: c, chartArea: { left, right, top, bottom } } = chart;
+      const cx = (left + right) / 2, cy = (top + bottom) / 2;
+      c.save();
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#f0b429'; c.font = 'bold 2rem "PingFang TC",sans-serif';
+      c.fillText('83', cx, cy - 10);
+      c.fillStyle = '#94a3b8'; c.font = '.75rem "PingFang TC",sans-serif';
+      c.fillText('受訪者', cx, cy + 16);
+      c.restore();
+    }
+  };
+  new Chart(ctx, {
+    type: 'doughnut',
+    plugins: [centerPlugin],
+    data: {
+      labels: ['叢集 A 技能外溢×職涯佈局型','叢集 B 職涯安全網×多重身分型','叢集 C 市場實驗×商業探索型','叢集 D 興趣延伸×情感驅動型'],
+      datasets: [{ data: [28,33,14,8], backgroundColor: ['rgba(45,212,191,.85)','rgba(167,139,250,.85)','rgba(248,113,113,.85)','rgba(251,191,36,.85)'], borderColor: '#0d1b2a', borderWidth: 3, hoverOffset: 8 }]
+    },
+    options: {
+      responsive: true, cutout: '62%',
+      animation: { animateRotate: true, duration: 1000, easing: 'easeOutCubic' },
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#94a3b8', padding: 14, font: { size: 11 }, boxWidth: 12 } },
+        tooltip: { callbacks: { label: ctx => { const pcts=[34,40,17,10]; return ` ${ctx.raw} 人 (${pcts[ctx.dataIndex]}%)`; } }, backgroundColor: '#162032', borderColor: '#2a3f58', borderWidth: 1, titleColor: '#e8f0fe', bodyColor: '#94a3b8' }
+      }
+    }
+  });
+}
+
+function initLayersChart() {
+  const ctx = document.getElementById('layersChart');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['能力評估','身分認同','信念價值觀','行為因素','環境因素'],
+      datasets: [{
+        label: '語意相似度',
+        data: [0.435, 0.412, 0.316, 0.267, 0.172],
+        backgroundColor: ['rgba(74,158,255,.85)','rgba(126,203,255,.85)','rgba(45,212,191,.85)','rgba(167,139,250,.85)','rgba(74,96,128,.75)'],
+        borderColor: ['#4a9eff','#7ecbff','#2dd4bf','#a78bfa','#4a6080'],
+        borderWidth: 1, borderRadius: 5
+      }]
+    },
+    options: {
+      indexAxis: 'y', responsive: true,
+      animation: { duration: 1200, easing: 'easeOutQuart', delay: ctx => ctx.dataIndex * 120 },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` 語意密度：${ctx.raw}（排名 ${ctx.dataIndex+1}）` }, backgroundColor: '#162032', borderColor: '#2a3f58', borderWidth: 1, titleColor: '#e8f0fe', bodyColor: '#94a3b8' }
+      },
+      scales: {
+        x: { min: 0, max: 0.5, grid: { color: 'rgba(42,63,88,.5)' }, ticks: { color: '#94a3b8', callback: v => v.toFixed(2) } },
+        y: { grid: { display: false }, ticks: { color: '#e8f0fe', font: { size: 13 } } }
+      }
+    }
+  });
+}
+
+function initValuesBar() {
+  const ctx = document.getElementById('valuesBar');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['重視項目分佈'],
+      datasets: [
+        { label: 'V0 低阻力型 12%', data: [10], backgroundColor: 'rgba(74,96,128,.9)' },
+        { label: 'V1 自我表達型 18%', data: [15], backgroundColor: 'rgba(167,139,250,.9)' },
+        { label: 'V2 職涯網絡型 31%', data: [26], backgroundColor: 'rgba(74,158,255,.9)' },
+        { label: 'V3 意義情感型 39%', data: [32], backgroundColor: 'rgba(240,180,41,.9)' }
+      ]
+    },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      animation: { duration: 900, easing: 'easeOutCubic' },
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 }, padding: 12, boxWidth: 12 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}：${ctx.raw} 人` }, backgroundColor: '#162032', borderColor: '#2a3f58', borderWidth: 1, titleColor: '#e8f0fe', bodyColor: '#94a3b8' }
+      },
+      scales: { x: { stacked: true, display: false }, y: { stacked: true, display: false } }
+    }
+  });
+}
+
+function initSilhouette() {
+  const ctx = document.getElementById('silhouetteChart');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['K=3','K=4','K=5','K=6','K=7','K=8','K=9'],
+      datasets: [{
+        label: 'Silhouette Score',
+        data: [0.0596,0.0608,0.0477,0.0510,0.0461,0.0482,0.0457],
+        borderColor: '#4a9eff', backgroundColor: 'rgba(74,158,255,.1)',
+        pointBackgroundColor: (ctx) => ctx.dataIndex === 1 ? '#f0b429' : '#4a9eff',
+        pointRadius: (ctx) => ctx.dataIndex === 1 ? 8 : 4,
+        tension: 0.3, fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#162032', borderColor: '#2a3f58', borderWidth: 1, titleColor: '#e8f0fe', bodyColor: '#94a3b8',
+          callbacks: { afterLabel: ctx => ctx.dataIndex === 1 ? '← 最佳 K 值' : '' }
+        }
+      },
+      scales: {
+        y: { min: 0.04, max: 0.07, grid: { color: 'rgba(42,63,88,.5)' }, ticks: { color: '#94a3b8', callback: v => v.toFixed(3) } },
+        x: { grid: { display: false }, ticks: { color: '#e8f0fe' } }
+      }
+    }
+  });
+}
+
+// ───────── Quote Cards ─────────
+document.querySelectorAll('.q-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.quote-card');
+    const full = card.querySelector('.q-full');
+    const open = full.style.display === 'block';
+    full.style.display = open ? 'none' : 'block';
+    btn.textContent = open ? '展開 ↓' : '收起 ↑';
+  });
+});
+
+// ───────── Quote Filters ─────────
+let activeCluster = 'all', activeLayer = 'all';
+const cards = document.querySelectorAll('.quote-card');
+const countEl = document.getElementById('quotesCount');
+const total = cards.length;
+
+function applyFilters() {
+  let visible = 0;
+  cards.forEach(c => {
+    const show = (activeCluster === 'all' || c.dataset.c === activeCluster) &&
+                 (activeLayer === 'all' || c.dataset.layer === activeLayer);
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  countEl.textContent = `顯示 ${visible} / ${total} 則訪談摘錄`;
+}
+
+document.querySelectorAll('[data-filter-cluster]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter-cluster]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCluster = btn.dataset.filterCluster;
+    applyFilters();
+  });
+});
+document.querySelectorAll('[data-filter-layer]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter-layer]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeLayer = btn.dataset.filterLayer;
+    applyFilters();
+  });
+});
+
+})();
+</script>
+</body>
+</html>
