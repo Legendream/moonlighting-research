@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不只一份工作的日常 — 台灣多元收入問卷分析 2026</title>
+<meta name="description" content="108 份問卷 × 7 個分析維度，探索台灣多元收入工作者的行為、動機與痛點">
+<meta property="og:title" content="不只一份工作的日常 — 台灣多元收入問卷分析 2026">
+<meta property="og:description" content="108 份問卷，了解台灣有副業的人在做什麼、怎麼開始、遇到什麼困難">
+<meta property="og:type" content="website">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ── Variables ── */
+:root{
+  --bg:#0d1b2a;--surface:#162032;--surface-2:#1e2e42;--border:#2a3f58;
+  --accent:#4a9eff;--accent-lt:#7ecbff;--gold:#f0b429;--teal:#2dd4bf;
+  --purple:#a78bfa;--coral:#f87171;--amber:#fbbf24;
+  --text:#e8f0fe;--text-2:#94a3b8;--text-3:#4a6080;
+  --font:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --r:12px;--r-sm:8px;
+}
+
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.75;letter-spacing:.02em;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-lt)}
+h1,h2,h3,h4{line-height:1.3;font-weight:700}
+table{border-collapse:collapse;width:100%}
+button{cursor:pointer;font-family:var(--font)}
+
+/* ── Layout ── */
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+.section-alt{background:var(--surface)}
+.section-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.section-header{margin-bottom:40px}
+.section-header h2{font-size:1.75rem;margin-bottom:10px}
+.section-header p{color:var(--text-2);max-width:660px;line-height:1.8}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-2,.grid-4{grid-template-columns:1fr}}
+
+/* ── Nav ── */
+#nav{position:sticky;top:0;z-index:100;height:60px;display:flex;align-items:center;
+  background:rgba(13,27,42,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+#nav .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-logo{font-weight:700;font-size:.95rem;color:var(--text);white-space:nowrap}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{font-size:.8rem;color:var(--text-2);padding:5px 10px;border-radius:6px;transition:all .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-back{font-size:.8rem;color:var(--text-3);padding:5px 10px;border-radius:6px;border:1px solid var(--border)}
+.nav-back:hover{color:var(--text-2);border-color:var(--text-3)}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:6px;font-size:.9rem}
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+    background:var(--surface);border-bottom:1px solid var(--border);padding:10px;gap:2px;z-index:99}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;text-align:center;padding:9px}
+  .nav-toggle{display:block}
+  .nav-back{display:none}
+}
+
+/* ── Hero ── */
+#hero{min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:100px 0 60px;
+  background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(74,158,255,.13) 0%,transparent 70%)}
+.hero-eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);margin-bottom:16px}
+#hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px;line-height:1.2}
+#hero h1 em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:1.05rem;color:var(--text-2);margin-bottom:48px;max-width:560px;margin-left:auto;margin-right:auto}
+.hero-stats{display:flex;justify-content:center;gap:56px;margin-bottom:40px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{display:block;font-size:2.8rem;font-weight:800;color:var(--gold);line-height:1}
+.stat-label{font-size:.78rem;color:var(--text-2);margin-top:4px}
+.hero-note{font-size:.78rem;color:var(--text-3);margin-top:8px}
+.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--text-2);
+  padding:8px 18px;border:1px solid var(--border);border-radius:100px;transition:all .2s}
+.back-link:hover{color:var(--text);border-color:var(--text-2)}
+
+/* ── Cards ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.card-title{font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.chart-wrap{position:relative}
+.chart-wrap canvas{width:100%!important}
+
+/* ── Insight box ── */
+.insight{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:16px 20px;margin:24px 0;font-size:.9rem;color:var(--text-2);line-height:1.8}
+.insight strong{color:var(--text)}
+.insight.gold{border-left-color:var(--gold)}
+.insight.teal{border-left-color:var(--teal)}
+.insight.coral{border-left-color:var(--coral)}
+
+/* ── Narrative text ── */
+.narrative{color:var(--text-2);line-height:1.9;font-size:.95rem}
+.narrative p{margin-bottom:14px}
+.narrative strong{color:var(--text)}
+
+/* ── Tabs ── */
+.tab-bar{display:flex;border-bottom:1px solid var(--border);margin-bottom:28px;overflow-x:auto;gap:0}
+.tab-btn{flex-shrink:0;padding:10px 20px;background:none;border:none;color:var(--text-2);
+  font-size:.875rem;font-weight:500;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-pane{display:none;animation:fadeUp .25s ease}
+.tab-pane.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Data table ── */
+.data-table{width:100%;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;font-size:.85rem}
+.data-table th{background:var(--surface-2);color:var(--text-2);padding:10px 14px;text-align:left;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.data-table td{padding:10px 14px;border-top:1px solid var(--border)}
+.data-table tr:nth-child(even) td{background:var(--surface)}
+.data-table td.hi{color:var(--gold);font-weight:700}
+
+/* ── Stat pills ── */
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);
+  border-radius:100px;padding:6px 14px;font-size:.83rem}
+.pill-pct{font-weight:700;color:var(--accent)}
+.pill.gold .pill-pct{color:var(--gold)}
+.pill.teal .pill-pct{color:var(--teal)}
+
+/* ── Annotation badges ── */
+.badge{display:inline-block;font-size:.7rem;padding:2px 7px;border-radius:4px;margin-right:4px;font-weight:600}
+.badge-data{background:rgba(74,158,255,.15);color:var(--accent)}
+.badge-interp{background:rgba(240,180,41,.15);color:var(--gold)}
+.badge-warn{background:rgba(248,113,113,.15);color:var(--coral)}
+.badge-hypo{background:rgba(167,139,250,.15);color:var(--purple)}
+
+/* ── Limits list ── */
+.limits-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.limits-grid{grid-template-columns:1fr}}
+.limit-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.limit-card h4{font-size:.88rem;color:var(--text);margin-bottom:6px}
+.limit-card p{font-size:.82rem;color:var(--text-2);line-height:1.7}
+
+/* ── Footer ── */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 0;text-align:center}
+footer p{font-size:.8rem;color:var(--text-3)}
+footer a{color:var(--text-2)}
+
+/* ── Progress bars (horizontal) ── */
+.hbar-list{display:flex;flex-direction:column;gap:14px}
+.hbar-item{}
+.hbar-label{display:flex;justify-content:space-between;margin-bottom:5px;font-size:.85rem}
+.hbar-label span:first-child{color:var(--text)}
+.hbar-label span:last-child{color:var(--accent);font-weight:700}
+.hbar-track{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:4px;background:var(--accent);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.hbar-fill.gold{background:var(--gold)}
+.hbar-fill.teal{background:var(--teal)}
+.hbar-fill.coral{background:var(--coral)}
+
+/* ── 2-col layout with chart ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:768px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-logo">不只一份工作的日常 <span>｜問卷分析</span></div>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="#profile">受訪者輪廓</a></li>
+      <li><a href="#overview">多元收入全貌</a></li>
+      <li><a href="#capital">啟動資本</a></li>
+      <li><a href="#types">副業類型</a></li>
+      <li><a href="#region">地區差異</a></li>
+      <li><a href="#identity">身份認同</a></li>
+      <li><a href="#barriers">困難排名</a></li>
+      <li><a href="#limits">研究限制</a></li>
+    </ul>
+    <a href="../index.html" class="nav-back">← 質性研究報告</a>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-eyebrow">台灣多元收入經驗調查 · 2026 年問卷分析</p>
+    <h1>不只一份工作的日常<br><em>他們是誰，在做什麼？</em></h1>
+    <p class="hero-sub">這份問卷嘗試回答：在台灣，同時維持兩份以上收入的人，分布在哪裡、怎麼開始、遇到什麼困難、如何看待自己。</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">108</span>
+        <span class="stat-label">有效填答者</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">85</span>
+        <span class="stat-label">目前有多元收入</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">7</span>
+        <span class="stat-label">分析維度</span>
+      </div>
+    </div>
+    <p class="hero-note">本問卷為「副業職涯模式與影響」研究的量化延伸，前導游擊訪談共 83 份（2025 年 2 月）</p>
+  </div>
+</section>
+
+<!-- ── Section 1: 受訪者輪廓 ── -->
+<section id="profile" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">受訪者輪廓</span>
+      <h2>誰填了這份問卷？</h2>
+      <p>108 位填答者以雙北 30 世代女性、知識工作者為主體。以下所有分析結論代表的是這個特定群體的經驗，不宜直接推論至更廣泛的台灣工作者。</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-title">年齡分布</div>
+        <div class="chart-wrap"><canvas id="chartAge" height="200"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">性別</div>
+        <div class="chart-wrap"><canvas id="chartGender" height="200"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">居住地區</div>
+        <div class="chart-wrap"><canvas id="chartRegion" height="200"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">是否有多元收入</div>
+        <div class="chart-wrap"><canvas id="chartHasMulti" height="200"></canvas></div>
+      </div>
+    </div>
+    <div class="insight" style="margin-top:28px">
+      <span class="badge badge-warn">⚠ 數據限制</span>
+      樣本集中於<strong>雙北、30 代、女性、知識工作者</strong>，問卷透過社群傳散，有明顯的自我選擇偏誤。中南部、藍領或傳統產業工作者代表性不足。
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 2: 多元收入全貌 ── -->
+<section id="overview" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">多元收入全貌</span>
+      <h2>台灣多元收入長什麼樣子？</h2>
+      <p>一份主業，加上一條副線，以線上為主，剛起步不久——這是目前台灣多元收入樣貌的一句話描述。</p>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('overview',0)">收入結構</button>
+      <button class="tab-btn" onclick="switchTab('overview',1)">副業類型</button>
+      <button class="tab-btn" onclick="switchTab('overview',2)">工作方式</button>
+      <button class="tab-btn" onclick="switchTab('overview',3)">多元收入年資</button>
+    </div>
+    <div id="overview-panes">
+      <!-- 收入結構 -->
+      <div class="tab-pane active">
+        <div class="two-col">
+          <div>
+            <div class="card"><div class="card-title">收入來源數</div><canvas id="chartSrcCount" height="240"></canvas></div>
+          </div>
+          <div>
+            <div class="card"><div class="card-title">收入結構類型</div><canvas id="chartSrcType" height="240"></canvas></div>
+            <div class="insight teal" style="margin-top:16px">
+              <strong>85% 仍維持主副結構</strong>，只有 6% 走向真正並立的多元。多元收入在多數人的生活裡，更接近「主業 + 一條副線」。
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 副業類型 -->
+      <div class="tab-pane">
+        <div class="two-col">
+          <div class="card"><div class="card-title">最新新增的副業類型（n=85）</div><canvas id="chartTypes" height="280"></canvas></div>
+          <div class="narrative">
+            <p>知識工作者主導副業生態：<strong>專業技能接案（36%）</strong>與<strong>教學知識傳遞（26%）</strong>合計超過六成，54% 以線上方式進行。</p>
+            <p>這和游擊訪談的觀察一致——這個群體的副業高度偏向腦力工作和數位化執行，體力勞動型副業（兼職、實體服務）比例相對低。</p>
+          </div>
+        </div>
+      </div>
+      <!-- 工作方式 -->
+      <div class="tab-pane">
+        <div class="two-col">
+          <div class="card"><div class="card-title">主要工作方式</div><canvas id="chartWorkMode" height="240"></canvas></div>
+          <div>
+            <div class="insight gold">
+              <strong>54% 以線上為主</strong>——數位化是台灣多元收入的核心特徵。能遠端交付的技能（設計、寫作、課程、諮詢），是最容易轉換為副業的類型。
+            </div>
+            <div class="pill-row">
+              <div class="pill gold"><span class="pill-pct">54%</span> 線上為主</div>
+              <div class="pill"><span class="pill-pct">25%</span> 實體為主</div>
+              <div class="pill teal"><span class="pill-pct">12%</span> 線上實體各半</div>
+              <div class="pill"><span class="pill-pct">9%</span> 彈性調整</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 年資 -->
+      <div class="tab-pane">
+        <div class="two-col">
+          <div class="card"><div class="card-title">多元收入年資分布</div><canvas id="chartTenure" height="240"></canvas></div>
+          <div>
+            <div class="insight coral">
+              <strong>80% 在三年以內</strong>，顯示這個現象在台灣仍相對新興。這份問卷所記錄的，可能正是一個趨勢的早期採用者群體，而非已經成熟穩定的副業生態。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 3: 啟動資本 ── -->
+<section id="capital" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">啟動資本</span>
+      <h2>開始之前，你需要準備什麼？</h2>
+      <p>「想做副業，要先存多少錢？」——這個問題，可能問錯了方向。</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="card">
+          <div class="card-title">啟動關鍵資源（複選，n=85）</div>
+          <canvas id="chartCapital" height="280"></canvas>
+        </div>
+      </div>
+      <div class="narrative">
+        <p>在 85 位有多元收入經驗的人裡，只有 <strong>11%</strong> 認為資金或設備是重要的啟動資源。真正重要的是三件事：</p>
+        <div class="hbar-list" style="margin:20px 0">
+          <div class="hbar-item">
+            <div class="hbar-label"><span>可直接變現的專業技能</span><span>61%</span></div>
+            <div class="hbar-track"><div class="hbar-fill gold" style="width:61%"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-label"><span>原本的人脈或信任關係</span><span>49%</span></div>
+            <div class="hbar-track"><div class="hbar-fill teal" style="width:49%"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-label"><span>過去累積的經驗或作品</span><span>44%</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:44%"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-label"><span>他人的推薦或轉介紹</span><span>35%</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:35%;opacity:.7"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-label"><span>本業提供的穩定收入或時間彈性</span><span>35%</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:35%;opacity:.7"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-label"><span>可投入的資金或設備</span><span>11%</span></div>
+            <div class="hbar-track"><div class="hbar-fill coral" style="width:11%"></div></div>
+          </div>
+        </div>
+        <div class="insight gold">
+          <span class="badge badge-data">📊 數據</span>
+          這和游擊訪談的核心結論高度吻合——超過六成的副業透過朋友推薦、前同事邀請或現有客戶轉介觸發，而非透過平台主動找到。<strong>副業的起點不是機會，是信任。</strong>
+        </div>
+        <div class="insight" style="margin-top:12px">
+          <span class="badge badge-interp">💡 詮釋</span>
+          多元收入的起點，往往藏在你現在的工作裡——本業累積的技能、人脈與作品，是最關鍵的三種資本。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 4: 副業類型 ── -->
+<section id="types" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">副業類型</span>
+      <h2>同樣是副業，你選的那條路<br>決定了你過什麼樣的生活</h2>
+      <p>接案和教學，看起來都是知識工作者最常走的路。但數據顯示，這兩條路的體驗幾乎是兩個世界。</p>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('types',0)">收穫感受</button>
+      <button class="tab-btn" onclick="switchTab('types',1)">壓力代價</button>
+      <button class="tab-btn" onclick="switchTab('types',2)">年資分布</button>
+    </div>
+    <div id="types-panes">
+      <!-- 收穫 -->
+      <div class="tab-pane active">
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title">收穫感受平均分（李克特 1–5，n=85）</div>
+          <canvas id="chartGains" height="340"></canvas>
+        </div>
+        <div class="insight teal">
+          <strong>教學／知識傳遞</strong>在六項收穫題幾乎全部拿下最高分——探索新可能性（4.55）、被看見被認可（4.14）、更能代表我是誰（4.05）。課程有固定週期，比接案更容易建立節奏；站在台上被人看見，本身就是一種持續的身份確認。
+        </div>
+      </div>
+      <!-- 代價 -->
+      <div class="tab-pane">
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title">壓力代價平均分（李克特 1–5，n=85）</div>
+          <canvas id="chartCosts" height="280"></canvas>
+        </div>
+        <div class="grid-2" style="gap:12px">
+          <div class="insight coral">
+            <strong>商品買賣／電商</strong>壓力最大（3.62），人際摩擦也最多（3.15）——客訴、平台競爭、退貨，都是接案和教學不太會遇到的麻煩。
+          </div>
+          <div class="insight gold">
+            <strong>專業技能接案</strong>節奏最混亂（3.10）。案量忽多忽少，你永遠不知道下個月的行程長什麼樣子。
+          </div>
+        </div>
+      </div>
+      <!-- 年資 -->
+      <div class="tab-pane">
+        <div class="card" style="margin-bottom:20px">
+          <div class="card-title">各副業類型的年資分布（%）</div>
+          <canvas id="chartTypeTenure" height="300"></canvas>
+        </div>
+        <div class="insight">
+          教學者有 <strong>50% 年資在 1～3 年</strong>，且沒有人在六個月內就放棄——課程一旦建立，就有複利基礎。反觀電商和服務型兼職，幾乎全數集中在一年以內，很少人做過三年。
+          <br><span class="badge badge-interp" style="margin-top:8px;display:inline-block">💡 詮釋</span> 這不是哪條路更好的問題，而是在選擇之前值得先問：你比較能忍受節奏的不確定，還是比較需要被看見的感覺？
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 5: 地區差異 ── -->
+<section id="region" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">地區差異</span>
+      <h2>住在哪裡，也影響你做什麼副業</h2>
+      <p>同樣是在雙北，台北市和新北市的副業輪廓截然不同。</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">地區 × 副業類型（n=83）</div>
+        <canvas id="chartRegionType" height="320"></canvas>
+      </div>
+      <div>
+        <div class="insight gold">
+          <strong>台北市：接案城市。</strong>62% 選擇專業技能接案，線上工作比例高達 71%。伴隨而來的是所有地區中最高的節奏混亂感（3.21）。
+        </div>
+        <div class="insight teal" style="margin-top:12px">
+          <strong>新北市：教學城市。</strong>39% 選擇教學知識傳遞，是全台這個類型比例最高的地區。節奏混亂感只有 2.39，比台北低了 0.82。
+        </div>
+        <div class="insight coral" style="margin-top:12px">
+          <strong>中南部：最務實的副業邏輯。</strong>44% 選商品買賣電商，100% 為「一主＋其他」的收入結構，78% 認同「有明確主職」。副業對他們更接近「多賺一筆」的務實選擇。
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">節奏感受比較（李克特平均分）</div>
+          <table class="data-table">
+            <thead><tr><th>地區</th><th>節奏混亂</th><th>保持穩定節奏</th></tr></thead>
+            <tbody>
+              <tr><td>台北市</td><td class="hi">3.21</td><td>3.29</td></tr>
+              <tr><td>新北市</td><td>2.39</td><td class="hi">3.74</td></tr>
+              <tr><td>中南部</td><td>2.78</td><td>3.67</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.78rem;color:var(--text-3);margin-top:10px">
+          <span class="badge badge-hypo">❓ 待驗證</span>
+          中南部樣本僅 9 人，地區差異詮釋需謹慎。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 6: 身份認同 ── -->
+<section id="identity" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">身份認同旅程</span>
+      <h2>做副業，和認同副業，是兩件不同的事</h2>
+      <p>開始做副業，不代表你會開始這樣定義自己。身份認同的轉變，需要時間。</p>
+    </div>
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">年資 × 身份認同（%，n=85）</div>
+      <canvas id="chartIdentityTenure" height="300"></canvas>
+    </div>
+    <div class="grid-2" style="margin-bottom:28px">
+      <div class="insight gold">
+        <strong>1～3 年是轉折點。</strong>「多元收入工作者」認同比例從 4% 跳升至 41%，是整個旅程最大的躍進。游擊訪談中也有類似觀察——副業工作者談副業，說的不是「我怎麼找到這份工作」，而是「這份工作讓我變成誰」。
+      </div>
+      <div class="insight coral">
+        <strong>意外的結尾：</strong>做了五年以上的人，86% 又回頭認同「有明確主職」，完全沒有人認同「多元收入工作者」。長期做副業的人，可能已將其內化為日常，不再需要這個標籤定義自己。
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">身份認同 × 感受差異（李克特平均分，關鍵三題）</div>
+      <canvas id="chartIdentityFeel" height="280"></canvas>
+    </div>
+    <div class="insight teal" style="margin-top:20px">
+      <span class="badge badge-data">📊 數據</span>
+      <strong>認同「多元收入工作者」這個標籤的人，是所有群體中過得最好的</strong>——探索感最高（4.75）、壓力最低（2.88）、最覺得工作能代表自己（4.25）。認同「有明確主職」的人，壓力反而是最高的（3.29）。
+    </div>
+    <p style="margin-top:12px;font-size:.8rem;color:var(--text-3)">
+      <span class="badge badge-hypo">❓ 待驗證</span>
+      因果方向問題：是「認同這個標籤讓人感受更好」，還是「感受本來就好的人更容易認同這個標籤」？問卷無法回答，需要縱貫研究設計驗證。
+    </p>
+  </div>
+</section>
+
+<!-- ── Section 7: 困難排名 ── -->
+<section id="barriers" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">整體困難</span>
+      <h2>精力、案源、時間：三角困境</h2>
+      <p>不管做哪種副業，有三個困難幾乎每個人都逃不掉。</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">最大困難（複選，n=85）</div>
+        <canvas id="chartBarriers" height="320"></canvas>
+      </div>
+      <div>
+        <div class="insight coral">
+          <strong>精力耗盡與案源不穩並列第一（各 62%）</strong>，這兩者互相強化：案源不穩讓人不敢拒絕任何機會，接太多又把人榨乾。
+        </div>
+        <div class="insight" style="margin-top:12px">
+          這不是個人時間管理的問題，而是一個結構性的困境：<strong>你必須同時做太多，又同時不確定明天有沒有下一案。</strong>
+        </div>
+        <div class="card" style="margin-top:16px;background:var(--bg)">
+          <div class="card-title">照顧負擔附記</div>
+          <p style="font-size:.85rem;color:var(--text-2);line-height:1.8">
+            108 位受訪者中 <strong>34%</strong> 有家庭照顧責任。有照顧責任者壓力感受（3.37）與節奏混亂感（3.10）明顯高於無照顧責任者（壓力 2.93、混亂 2.54）。
+          </p>
+          <p style="font-size:.75rem;color:var(--text-3);margin-top:8px">
+            <span class="badge badge-warn">⚠ 限制</span> 各子群樣本數偏小（最大子群 n=13），此處僅作現況描述。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 8: 研究限制 ── -->
+<section id="limits" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">研究限制與後續建議</span>
+      <h2>這份報告還不能回答什麼？</h2>
+    </div>
+    <div class="limits-grid" style="margin-bottom:32px">
+      <div class="limit-card">
+        <h4>樣本代表性偏誤</h4>
+        <p>雙北、30 代、女性、知識工作者佔主體，不代表台灣多元收入工作者全貌。</p>
+      </div>
+      <div class="limit-card">
+        <h4>橫斷面設計</h4>
+        <p>無法判斷因果方向，例如認同標籤是否真的降低壓力，需縱貫研究驗證。</p>
+      </div>
+      <div class="limit-card">
+        <h4>自我報告偏誤</h4>
+        <p>填答者可能對多元收入有較高認同感；選擇不填答的人未被納入。</p>
+      </div>
+      <div class="limit-card">
+        <h4>動機未直接測量</h4>
+        <p>問卷未詢問「為什麼開始多元收入」，多項詮釋因此缺乏直接數據支撐。</p>
+      </div>
+    </div>
+    <div class="section-header" style="margin-top:40px;margin-bottom:20px">
+      <h3 style="font-size:1.2rem;color:var(--accent-lt)">後續研究建議</h3>
+    </div>
+    <div class="limits-grid">
+      <div class="limit-card" style="border-left:3px solid var(--teal)">
+        <h4>擴大非雙北樣本</h4>
+        <p>中南部、桃園、台中的地區差異目前樣本不足以支撐結論，需要更大的非雙北樣本。</p>
+      </div>
+      <div class="limit-card" style="border-left:3px solid var(--teal)">
+        <h4>加入動機題組</h4>
+        <p>下一版問卷增加「為什麼開始多元收入」、「和本業的關係」等題目。</p>
+      </div>
+      <div class="limit-card" style="border-left:3px solid var(--teal)">
+        <h4>針對高壓群體深訪</h4>
+        <p>有照顧責任者、5 年以上資深副業工作者，都值得獨立深度訪談。</p>
+      </div>
+      <div class="limit-card" style="border-left:3px solid var(--teal)">
+        <h4>追蹤研究設計</h4>
+        <p>追蹤同一批受訪者 1–2 年，觀察身份認同如何隨時間演變。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <p>「不只一份工作的日常｜多元收入經驗調查」問卷分析報告 · 2026 年 4 月</p>
+    <p style="margin-top:6px">本研究為「副業職涯模式與影響」系列的量化延伸 ·
+      <a href="../index.html">← 查看質性研究報告（83 份深度訪談）</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ── Global Chart.js Defaults ── */
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.borderColor = '#2a3f58';
+Chart.defaults.font.family = '"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif';
+Chart.defaults.font.size = 13;
+
+const TOOLTIP = {
+  backgroundColor:'#1e2e42', borderColor:'#2a3f58', borderWidth:1,
+  titleColor:'#e8f0fe', bodyColor:'#94a3b8', padding:10, cornerRadius:8
+};
+const GRID = { color:'rgba(42,63,88,.6)' };
+
+/* Type colors */
+const TC = {
+  接案:'rgba(74,158,255,.8)',   接案b:'rgba(74,158,255,.2)',
+  教學:'rgba(45,212,191,.8)',   教學b:'rgba(45,212,191,.2)',
+  電商:'rgba(240,180,41,.8)',   電商b:'rgba(240,180,41,.2)',
+  兼職:'rgba(167,139,250,.8)', 兼職b:'rgba(167,139,250,.2)',
+  創意:'rgba(248,113,113,.8)', 創意b:'rgba(248,113,113,.2)',
+};
+
+/* ── Tab switcher ── */
+function switchTab(section, idx) {
+  const panes = document.getElementById(section + '-panes').querySelectorAll('.tab-pane');
+  const btns = document.querySelectorAll(`#${section} .tab-btn, #${section} ~ * .tab-btn`);
+  // find the tab-bar in the same section
+  const sec = document.getElementById(section);
+  const tabBtns = sec.querySelectorAll('.tab-btn');
+  tabBtns.forEach((b,i) => b.classList.toggle('active', i === idx));
+  panes.forEach((p,i) => p.classList.toggle('active', i === idx));
+}
+// fix: re-query within correct section
+function switchTab(sectionId, idx) {
+  const sec = document.getElementById(sectionId);
+  sec.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  const panesEl = document.getElementById(sectionId + '-panes');
+  panesEl.querySelectorAll('.tab-pane').forEach((p,i) => p.classList.toggle('active', i===idx));
+}
+
+/* ── Profile charts ── */
+new Chart(document.getElementById('chartAge'), {
+  type:'doughnut',
+  data:{
+    labels:['20–29 歲','30–39 歲','40–49 歲','50 歲以上'],
+    datasets:[{data:[20,53,20,6],
+      backgroundColor:['rgba(74,158,255,.7)','rgba(45,212,191,.7)','rgba(240,180,41,.7)','rgba(167,139,250,.7)'],
+      borderWidth:0}]
+  },
+  options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:10}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}%`},backgroundColor:'#1e2e42'}},cutout:'60%'}
+});
+new Chart(document.getElementById('chartGender'), {
+  type:'doughnut',
+  data:{
+    labels:['女性','男性','其他'],
+    datasets:[{data:[66,32,2],
+      backgroundColor:['rgba(167,139,250,.7)','rgba(74,158,255,.7)','rgba(94,100,120,.7)'],
+      borderWidth:0}]
+  },
+  options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:10}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}%`},backgroundColor:'#1e2e42'}},cutout:'60%'}
+});
+new Chart(document.getElementById('chartRegion'), {
+  type:'doughnut',
+  data:{
+    labels:['台北市／新北市','北部其他','中南部'],
+    datasets:[{data:[64,8,28],
+      backgroundColor:['rgba(74,158,255,.7)','rgba(45,212,191,.7)','rgba(240,180,41,.7)'],
+      borderWidth:0}]
+  },
+  options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:10}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}%`},backgroundColor:'#1e2e42'}},cutout:'60%'}
+});
+new Chart(document.getElementById('chartHasMulti'), {
+  type:'doughnut',
+  data:{
+    labels:['有多元收入（85人）','無多元收入（23人）'],
+    datasets:[{data:[79,21],
+      backgroundColor:['rgba(45,212,191,.7)','rgba(42,63,88,.7)'],
+      borderWidth:0}]
+  },
+  options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:10}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw}%`},backgroundColor:'#1e2e42'}},cutout:'60%'}
+});
+
+/* ── Overview: 收入結構 ── */
+new Chart(document.getElementById('chartSrcCount'), {
+  type:'doughnut',
+  data:{
+    labels:['2 個來源（64%）','3 個來源（32%）','4 個來源（5%）'],
+    datasets:[{data:[64,32,5],
+      backgroundColor:['rgba(74,158,255,.8)','rgba(45,212,191,.7)','rgba(240,180,41,.7)'],
+      borderWidth:0}]
+  },
+  options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:8}},tooltip:{backgroundColor:'#1e2e42'}},cutout:'55%'}
+});
+new Chart(document.getElementById('chartSrcType'), {
+  type:'doughnut',
+  data:{
+    labels:['一主＋其他 (85%)','比例變動 (9%)','多元並立 (6%)'],
+    datasets:[{data:[85,9,6],
+      backgroundColor:['rgba(45,212,191,.8)','rgba(74,158,255,.6)','rgba(240,180,41,.7)'],
+      borderWidth:0}]
+  },
+  options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:8}},tooltip:{backgroundColor:'#1e2e42'}},cutout:'55%'}
+});
+
+/* ── Overview: 副業類型 ── */
+new Chart(document.getElementById('chartTypes'), {
+  type:'bar',
+  data:{
+    labels:['專業技能接案','教學知識傳遞','商品買賣電商','服務型兼職','身心靈創意','其他'],
+    datasets:[{
+      label:'比例 (%)',
+      data:[36,26,15,12,6,5],
+      backgroundColor:['rgba(74,158,255,.8)','rgba(45,212,191,.8)','rgba(240,180,41,.8)','rgba(167,139,250,.8)','rgba(248,113,113,.8)','rgba(94,100,120,.6)'],
+      borderRadius:6, borderWidth:0
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{...TOOLTIP,callbacks:{label:c=>` ${c.raw}%`}}},
+    scales:{x:{grid:GRID,ticks:{callback:v=>v+'%'},max:50},y:{grid:{display:false}}}
+  }
+});
+
+/* ── Overview: 工作方式 ── */
+new Chart(document.getElementById('chartWorkMode'), {
+  type:'doughnut',
+  data:{
+    labels:['線上為主 54%','實體為主 25%','線上實體各半 12%','彈性調整 9%'],
+    datasets:[{data:[54,25,12,9],
+      backgroundColor:['rgba(74,158,255,.8)','rgba(45,212,191,.7)','rgba(240,180,41,.7)','rgba(167,139,250,.6)'],
+      borderWidth:0}]
+  },
+  options:{plugins:{legend:{position:'right',labels:{boxWidth:12,padding:12}},tooltip:{backgroundColor:'#1e2e42'}},cutout:'55%'}
+});
+
+/* ── Overview: 年資 ── */
+new Chart(document.getElementById('chartTenure'), {
+  type:'bar',
+  data:{
+    labels:['未滿 1 年','1～3 年','3 年以上'],
+    datasets:[{
+      label:'比例 (%)',
+      data:[46,34,20],
+      backgroundColor:['rgba(74,158,255,.8)','rgba(45,212,191,.8)','rgba(240,180,41,.8)'],
+      borderRadius:8, borderWidth:0
+    }]
+  },
+  options:{
+    plugins:{legend:{display:false},tooltip:{...TOOLTIP,callbacks:{label:c=>` ${c.raw}%`}}},
+    scales:{x:{grid:{display:false}},y:{grid:GRID,ticks:{callback:v=>v+'%'},max:60}}
+  }
+});
+
+/* ── Capital horizontal bar ── */
+new Chart(document.getElementById('chartCapital'), {
+  type:'bar',
+  data:{
+    labels:['可直接變現的專業技能','原本的人脈或信任關係','過去累積的經驗或作品','他人的推薦或轉介紹','本業提供的穩定或彈性','可投入的資金或設備'],
+    datasets:[{
+      label:'選擇此項的比例',
+      data:[61,49,44,35,35,11],
+      backgroundColor:['rgba(240,180,41,.85)','rgba(45,212,191,.8)','rgba(74,158,255,.8)','rgba(74,158,255,.6)','rgba(74,158,255,.5)','rgba(248,113,113,.7)'],
+      borderRadius:5, borderWidth:0
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{...TOOLTIP,callbacks:{label:c=>` ${c.raw}%`}}},
+    scales:{
+      x:{grid:GRID,ticks:{callback:v=>v+'%'},max:75},
+      y:{grid:{display:false},ticks:{font:{size:12}}}
+    }
+  }
+});
+
+/* ── Types: 收穫 radar ── */
+new Chart(document.getElementById('chartGains'), {
+  type:'bar',
+  data:{
+    labels:['探索新可能性','更多合作機會','保持穩定節奏','能做本來做不到的事','被看見被認可','更能代表我是誰'],
+    datasets:[
+      {label:'專業技能接案', data:[4.13,4.03,3.55,3.58,3.68,3.58], backgroundColor:TC['接案'], borderRadius:4, borderWidth:0},
+      {label:'教學／知識傳遞', data:[4.55,4.23,3.86,4.00,4.14,4.05], backgroundColor:TC['教學'], borderRadius:4, borderWidth:0},
+      {label:'商品買賣／電商', data:[3.85,3.46,3.31,3.54,3.54,3.46], backgroundColor:TC['電商'], borderRadius:4, borderWidth:0},
+      {label:'服務型兼職', data:[3.70,3.90,3.80,3.70,3.60,3.50], backgroundColor:TC['兼職'], borderRadius:4, borderWidth:0},
+      {label:'身心靈／創意', data:[3.80,4.00,3.40,2.80,3.80,3.80], backgroundColor:TC['創意'], borderRadius:4, borderWidth:0},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'top',labels:{boxWidth:12,padding:12}},tooltip:{...TOOLTIP}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:GRID,min:1,max:5,ticks:{stepSize:.5}}
+    }
+  }
+});
+
+/* ── Types: 代價 ── */
+new Chart(document.getElementById('chartCosts'), {
+  type:'bar',
+  data:{
+    labels:['節奏混亂','人際摩擦','壓力增加','工作更受限'],
+    datasets:[
+      {label:'專業技能接案', data:[3.10,2.23,3.16,2.42], backgroundColor:TC['接案'], borderRadius:4, borderWidth:0},
+      {label:'教學／知識傳遞', data:[2.27,1.95,3.09,1.82], backgroundColor:TC['教學'], borderRadius:4, borderWidth:0},
+      {label:'商品買賣／電商', data:[2.85,3.15,3.62,2.92], backgroundColor:TC['電商'], borderRadius:4, borderWidth:0},
+      {label:'服務型兼職', data:[2.90,2.10,2.80,2.80], backgroundColor:TC['兼職'], borderRadius:4, borderWidth:0},
+      {label:'身心靈／創意', data:[2.00,1.60,2.00,2.00], backgroundColor:TC['創意'], borderRadius:4, borderWidth:0},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'top',labels:{boxWidth:12,padding:12}},tooltip:{...TOOLTIP}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:GRID,min:1,max:5,ticks:{stepSize:.5}}
+    }
+  }
+});
+
+/* ── Types: 年資 stacked ── */
+new Chart(document.getElementById('chartTypeTenure'), {
+  type:'bar',
+  data:{
+    labels:['專業技能接案','教學／知識傳遞','商品買賣／電商','服務型兼職'],
+    datasets:[
+      {label:'未滿 6 個月', data:[16,0,15,10], backgroundColor:'rgba(74,158,255,.9)', borderWidth:0},
+      {label:'6 個月～1 年', data:[29,27,46,50], backgroundColor:'rgba(45,212,191,.85)', borderWidth:0},
+      {label:'1～3 年', data:[23,50,38,30], backgroundColor:'rgba(240,180,41,.85)', borderWidth:0},
+      {label:'3 年以上', data:[32,23,0,0], backgroundColor:'rgba(167,139,250,.85)', borderWidth:0},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'top',labels:{boxWidth:12,padding:12}},tooltip:{...TOOLTIP,callbacks:{label:c=>` ${c.dataset.label}: ${c.raw}%`}}},
+    scales:{
+      x:{stacked:true,grid:{display:false}},
+      y:{stacked:true,grid:GRID,ticks:{callback:v=>v+'%'},max:100}
+    }
+  }
+});
+
+/* ── Region: 地區 × 副業類型 ── */
+new Chart(document.getElementById('chartRegionType'), {
+  type:'bar',
+  data:{
+    labels:['台北市','新北市','中南部'],
+    datasets:[
+      {label:'專業技能接案', data:[62,35,22], backgroundColor:TC['接案'], borderWidth:0, borderRadius:4},
+      {label:'教學／知識傳遞', data:[17,39,22], backgroundColor:TC['教學'], borderWidth:0, borderRadius:4},
+      {label:'商品買賣／電商', data:[4,10,44], backgroundColor:TC['電商'], borderWidth:0, borderRadius:4},
+      {label:'服務型兼職', data:[8,13,11], backgroundColor:TC['兼職'], borderWidth:0, borderRadius:4},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'top',labels:{boxWidth:12,padding:10}},tooltip:{...TOOLTIP,callbacks:{label:c=>` ${c.dataset.label}: ${c.raw}%`}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:GRID,ticks:{callback:v=>v+'%'},max:80}
+    }
+  }
+});
+
+/* ── Identity: 年資 × 身份認同 stacked ── */
+new Chart(document.getElementById('chartIdentityTenure'), {
+  type:'bar',
+  data:{
+    labels:['未滿 6 個月\n(n=11)','6 個月～1 年\n(n=28)','1～3 年\n(n=29)','3～5 年\n(n=10)','5 年以上\n(n=7)'],
+    datasets:[
+      {label:'有明確主職', data:[64,61,48,50,86], backgroundColor:'rgba(74,158,255,.8)', borderWidth:0},
+      {label:'多元收入工作者', data:[0,4,41,30,0], backgroundColor:'rgba(45,212,191,.85)', borderWidth:0},
+      {label:'仍在探索', data:[27,29,10,20,14], backgroundColor:'rgba(167,139,250,.7)', borderWidth:0},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'top',labels:{boxWidth:12,padding:12}},
+      tooltip:{...TOOLTIP,callbacks:{label:c=>` ${c.dataset.label}: ${c.raw}%`}}},
+    scales:{
+      x:{stacked:true,grid:{display:false}},
+      y:{stacked:true,grid:GRID,ticks:{callback:v=>v+'%'},max:100}
+    }
+  }
+});
+
+/* ── Identity: 身份 × 感受 ── */
+new Chart(document.getElementById('chartIdentityFeel'), {
+  type:'bar',
+  data:{
+    labels:['有明確主職 (n=49)','多元收入工作者 (n=16)','仍在探索 (n=17)'],
+    datasets:[
+      {label:'探索新可能性', data:[3.90,4.75,4.12], backgroundColor:'rgba(74,158,255,.8)', borderRadius:4, borderWidth:0},
+      {label:'壓力增加', data:[3.29,2.88,2.76], backgroundColor:'rgba(248,113,113,.8)', borderRadius:4, borderWidth:0},
+      {label:'更能代表我是誰', data:[3.51,4.25,3.65], backgroundColor:'rgba(45,212,191,.8)', borderRadius:4, borderWidth:0},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'top',labels:{boxWidth:12,padding:12}},tooltip:{...TOOLTIP}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:GRID,min:1,max:5,ticks:{stepSize:.5}}
+    }
+  }
+});
+
+/* ── Barriers ── */
+new Chart(document.getElementById('chartBarriers'), {
+  type:'bar',
+  data:{
+    labels:['精力或體力負擔過大','案源或客戶來源不穩定','難以分配不同工作的時間','不知如何持續找到機會','不知如何建立個人品牌','行政或管理工作負擔'],
+    datasets:[{
+      label:'選擇此項的比例',
+      data:[62,62,53,44,31,31],
+      backgroundColor:['rgba(248,113,113,.85)','rgba(248,113,113,.85)','rgba(240,180,41,.8)','rgba(74,158,255,.75)','rgba(74,158,255,.6)','rgba(74,158,255,.5)'],
+      borderRadius:5, borderWidth:0
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{...TOOLTIP,callbacks:{label:c=>` ${c.raw}%`}}},
+    scales:{
+      x:{grid:GRID,ticks:{callback:v=>v+'%'},max:80},
+      y:{grid:{display:false},ticks:{font:{size:12}}}
+    }
+  }
+});
+
+/* ── Scroll active nav ── */
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navAs.forEach(a => a.classList.toggle('active-nav', a.getAttribute('href') === '#' + cur));
+}, {passive:true});
+</script>
+</body>
+</html>
